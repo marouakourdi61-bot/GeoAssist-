@@ -1,0 +1,312 @@
+
+/* ==============================
+   LOGIN PAGE
+================================ */
+
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: #ffffff;
+    font-family: "Instrument Sans", sans-serif;
+    color: #191b23;
+}
+
+/* ==============================
+   HEADER
+================================ */
+
+.login-header {
+    padding: 24px 32px;
+}
+
+.brand {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.brand-name {
+    font-family: "Wix Madefor Display", sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #004bc3;
+}
+
+.brand-description {
+    font-size: 12px;
+    color: #424655;
+}
+
+/* ==============================
+   MAIN
+================================ */
+
+.login-main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 24px 48px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 448px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* ==============================
+   HEADING
+================================ */
+
+.login-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.welcome-text {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    color: #1d63ed;
+}
+
+.login-heading h1 {
+    margin: 0;
+    font-family: "Wix Madefor Display", sans-serif;
+    font-size: 28px;
+    line-height: 34px;
+    font-weight: 700;
+    color: #191b23;
+}
+
+.login-heading p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 20px;
+    color: #424655;
+}
+
+/* ==============================
+   ROLE TABS
+================================ */
+
+.role-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    padding: 4px;
+    background-color: #f2f3ff;
+    border-radius: 8px;
+}
+
+.role-tabs button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: #424655;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 120ms ease-out;
+}
+
+.role-tabs button:hover {
+    color: #004bc3;
+}
+
+.role-tabs button.active {
+    background-color: #ffffff;
+    color: #004bc3;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* ==============================
+   FORM
+================================ */
+
+.login-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #191b23;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 11px 16px;
+    border: 1px solid #c3c6d7;
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: #191b23;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 120ms ease-out,
+                box-shadow 120ms ease-out;
+}
+
+.form-group input::placeholder {
+    color: #737686;
+}
+
+.form-group input:focus {
+    border-color: #004bc3;
+    box-shadow: 0 0 0 3px rgba(0, 75, 195, 0.12);
+}
+
+/* ==============================
+   PASSWORD
+================================ */
+
+.password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-wrapper input {
+    padding-right: 48px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: #737686;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.toggle-password:hover {
+    background-color: #f2f3ff;
+    color: #191b23;
+}
+
+/* ==============================
+   LOGIN OPTIONS
+================================ */
+
+.login-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 4px;
+}
+
+.remember-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #424655;
+}
+
+.remember-option input {
+    width: 16px;
+    height: 16px;
+    accent-color: #1d63ed;
+    cursor: pointer;
+}
+
+.login-options a {
+    color: #1d63ed;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.login-options a:hover {
+    color: #004bc3;
+    text-decoration: underline;
+}
+
+/* ==============================
+   ERROR
+================================ */
+
+.login-error {
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 6px;
+    background-color: #ffdada;
+    color: #93000a;
+    font-size: 13px;
+    line-height: 20px;
+}
+
+/* ==============================
+   LOGIN BUTTON
+================================ */
+
+.login-button {
+    width: 100%;
+    margin-top: 4px;
+    padding: 13px 24px;
+    border: none;
+    border-radius: 8px;
+    background-color: #1d63ed;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 120ms ease-out;
+}
+
+.login-button:hover {
+    background-color: #004bc3;
+}
+
+.login-button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* ==============================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 480px) {
+    .login-header {
+        padding: 20px 20px;
+    }
+
+    .login-main {
+        padding: 24px 20px 40px;
+    }
+
+    .login-heading h1 {
+        font-size: 25px;
+    }
+
+    .login-options {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+}

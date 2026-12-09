@@ -1,0 +1,326 @@
+.client-dashboard {
+    display: flex;
+    min-height: 100vh;
+    background: #faf8ff;
+    color: #191b23;
+    font-family: "Instrument Sans", sans-serif;
+}
+
+/* Workspace */
+
+.client-workspace {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    background: #faf8ff;
+}
+
+/* Header */
+
+.client-header {
+    min-height: 65px;
+    padding: 12px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    background: #ffffff;
+    border-bottom: 1px solid rgba(195, 198, 215, 0.6);
+}
+
+.client-profile {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.client-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #edeef9;
+    color: #004bc3;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.client-profile-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.client-profile-info span {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.client-profile-info small {
+    color: #424655;
+    font-size: 12px;
+}
+
+.client-profile>.material-symbols-outlined {
+    color: #424655;
+}
+
+/* Main */
+
+.client-main {
+    width: 100%;
+    max-width: 1152px;
+    margin: 0 auto;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* Welcome */
+
+.client-welcome {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.client-welcome h1 {
+    margin: 0;
+    font-family: "Wix Madefor Display", sans-serif;
+    font-size: 28px;
+    line-height: 34px;
+    font-weight: 700;
+    color: #191b23;
+}
+
+.report-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border: none;
+    background: #1d63ed;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 120ms ease;
+}
+
+.report-button:hover {
+    background: #004bc3;
+}
+
+/* Statistics */
+
+.client-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.stat-card {
+    min-height: 112px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+    background: #ffffff;
+    border: 1px solid rgba(195, 198, 215, 0.7);
+    border-radius: 12px;
+}
+
+.stat-card span {
+    color: #424655;
+    font-size: 12px;
+}
+
+.stat-card strong {
+    color: #191b23;
+    font-family: "Wix Madefor Display", sans-serif;
+    font-size: 28px;
+    line-height: 34px;
+}
+
+/* Recent interventions */
+
+.recent-interventions {
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid rgba(195, 198, 215, 0.7);
+    border-radius: 12px;
+}
+
+.recent-header {
+    min-height: 60px;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(195, 198, 215, 0.6);
+}
+
+.recent-header h2 {
+    margin: 0;
+    font-family: "Wix Madefor Display", sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.recent-header a,
+.table-action a {
+    color: #1d63ed;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.recent-header a:hover,
+.table-action a:hover {
+    color: #004bc3;
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.recent-interventions table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.recent-interventions thead {
+    background: rgba(242, 243, 255, 0.6);
+}
+
+.recent-interventions th {
+    padding: 14px 16px;
+    color: #424655;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    white-space: nowrap;
+}
+
+.recent-interventions th:first-child,
+.recent-interventions td:first-child {
+    padding-left: 24px;
+}
+
+.recent-interventions th:last-child,
+.recent-interventions td:last-child {
+    padding-right: 24px;
+}
+
+.recent-interventions td {
+    padding: 16px;
+    border-top: 1px solid rgba(195, 198, 215, 0.4);
+    color: #424655;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.recent-interventions tbody tr {
+    transition: background 120ms ease;
+}
+
+.recent-interventions tbody tr:hover {
+    background: rgba(242, 243, 255, 0.4);
+}
+
+.recent-interventions .intervention-title {
+    color: #191b23;
+    font-weight: 600;
+}
+
+/* Status badges */
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+}
+
+.status-badge.in-progress {
+    background: #edeef9;
+    color: #93000aef;
+}
+
+.status-badge.in-progress .status-dot {
+    background: #ba1a1a;
+}
+
+.status-badge.assigned {
+    background: #edeef9;
+    color: #004bc3;
+}
+
+.status-badge.assigned .status-dot {
+    background: #1d63ed;
+}
+
+.status-badge.completed {
+    background: #edeef9;
+    color: #191b23;
+}
+
+.status-badge.completed .status-dot {
+    background: #059669;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+    .client-main {
+        padding: 24px;
+    }
+
+    .client-stats {
+        gap: 12px;
+    }
+
+    .stat-card {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 650px) {
+    .client-dashboard {
+        flex-direction: column;
+    }
+
+    .client-welcome {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .client-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .client-header {
+        padding: 12px 20px;
+    }
+
+    .client-main {
+        padding: 20px;
+    }
+}
