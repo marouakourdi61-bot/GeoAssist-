@@ -1,0 +1,99 @@
+.client-sidebar {
+    width: 240px;
+    min-height: 100vh;
+    flex-shrink: 0;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #11223E;
+    color: #e1e2ed;
+}
+
+.client-sidebar-top {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.client-sidebar-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 0 8px;
+}
+
+.client-sidebar-brand h2 {
+    margin: 0;
+    font-family: "Wix Madefor Display", sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.client-sidebar-brand p {
+    margin: 0;
+    color: #c3c6d7;
+    font-size: 12px;
+}
+
+.client-sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.client-sidebar-label {
+    padding: 0 8px;
+    margin-bottom: 4px;
+    color: #c3c6d7;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+}
+
+.client-nav-link {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    color: #c3c6d7;
+    text-decoration: none;
+    font-size: 14px;
+    transition: background-color 120ms ease, color 120ms ease;
+}
+
+.client-nav-link:hover {
+   color: #ffffff;
+    background: #253B5E;
+}
+
+.client-nav-link.active {
+    color: #e1e2ed;
+    background: #2f447d;
+}
+
+.client-sidebar-footer {
+    padding-top: 24px;
+    border-top: 1px solid rgba(141, 144, 161, 0.4);
+}
+
+.client-sidebar-footer button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    padding: 8px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: #c3c6d7;
+    text-align: left;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.client-sidebar-footer button:hover {
+    color: #ffffff;
+    background: #191b23;
+}
