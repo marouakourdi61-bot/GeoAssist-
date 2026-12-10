@@ -103,9 +103,9 @@
     justify-content: center;
     gap: 8px;
     padding: 12px 24px;
-    border: none;
-    background: #1d63ed;
-    color: #ffffff;
+    border: solid 1px rgb(12, 2, 146);
+    background: #f1f1f1;
+    color: #080202;
     font-family: inherit;
     font-size: 14px;
     font-weight: 600;
@@ -115,6 +115,7 @@
 
 .report-button:hover {
     background: #004bc3;
+    color: white;
 }
 
 /* Statistics */
@@ -253,15 +254,11 @@
     font-weight: 600;
 }
 
-.status-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-}
+
 
 .status-badge.in-progress {
     background: #edeef9;
-    color: #93000aef;
+    color: #000000ef;
 }
 
 .status-badge.in-progress .status-dot {
@@ -270,7 +267,7 @@
 
 .status-badge.assigned {
     background: #edeef9;
-    color: #004bc3;
+    color: #000307;
 }
 
 .status-badge.assigned .status-dot {
