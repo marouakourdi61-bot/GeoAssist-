@@ -1,0 +1,116 @@
+
+.signaler-page {
+    display: flex;
+    min-height: 100vh;
+    background: #f7f8fc;
+}
+
+.signaler-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.signaler-content {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 32px;
+}
+
+.signaler-title {
+    margin-bottom: 28px;
+}
+
+.signaler-title h1 {
+    margin: 0 0 8px;
+    color: #171923;
+    font-size: 28px;
+}
+
+.signaler-title p {
+    margin: 0;
+    color: #747987;
+}
+
+.signaler-card {
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 30px;
+    background: white;
+    border: 1px solid #eceef3;
+    border-radius: 12px;
+}
+
+.signaler-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.signaler-form label {
+    margin-top: 10px;
+    color: #252936;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.signaler-form input,
+.signaler-form select,
+.signaler-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border: 1px solid #dfe2e9;
+    border-radius: 7px;
+    background: white;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.signaler-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.signaler-submit {
+    margin-top: 20px;
+    padding: 13px 18px;
+    border: solid 2px blue;
+    background: #fdfdfe;
+    color: rgb(12, 12, 12);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.signaler-submit:hover {
+    background: #009c1a;
+    color:white;
+}
+
+.signaler-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.signaler-error {
+    color: #dc2626;
+    font-size: 13px;
+}
+
+.signaler-success {
+    color: #15803d;
+    font-size: 14px;
+    background: #dcfce7;
+    padding: 12px;
+    border-radius: 7px;
+}
+
+@media (max-width: 768px) {
+    .signaler-content {
+        padding: 20px;
+    }
+
+    .signaler-card {
+        padding: 20px;
+    }
+}
