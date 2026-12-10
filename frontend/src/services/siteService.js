@@ -24,3 +24,21 @@ export const createSite = async (siteData) => {
         );
     }
 };
+
+
+
+export const updateSite = async (siteId, siteData) => {
+    try {
+        const response = await api.put(
+            `/api/sites/${siteId}`,
+            siteData
+        );
+        return response.data.data;
+    } catch (error) {
+        throw new Error(
+            error.response?.data?.message ||
+            "Failed to update site"
+        );
+    }
+};
+

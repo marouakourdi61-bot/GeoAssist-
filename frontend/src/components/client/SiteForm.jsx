@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { getActiveSectors } from "../../services/sectorService";
 import MapPicker from "../map/MapPicker";
 
-function SiteForm({ site, onClose, onSubmit }) {
+function SiteForm({ site, error: submitError, onClose, onSubmit }) {
     const [sectors, setSectors] = useState([]);
     const [loadingSectors, setLoadingSectors] = useState(true);
     const [error, setError] = useState("");
@@ -12,8 +12,8 @@ function SiteForm({ site, onClose, onSubmit }) {
         address: site?.address || "",
         description: site?.description || "",
         sector: site?.sector?._id || site?.sectorId || "",
-        latitude: site?.latitude ?? "",
-        longitude: site?.longitude ?? "",
+        latitude: site?.latitude ?? site?.location?.coordinates?.[1] ?? "",
+        longitude: site?.longitude ?? site?.location?.coordinates?.[0] ?? "",
     });
 
     const cities = [
@@ -73,6 +73,14 @@ function SiteForm({ site, onClose, onSubmit }) {
                 </div>
 
                 <form onSubmit={handleSubmit}>
+
+                    {submitError && (
+                        <p className="site-form-error" role="alert">
+                            {submitError}
+                        </p>
+                    )}
+
+
                     <label>Nom du site</label>
                     <input
                         type="text"
@@ -189,6 +197,7 @@ function SiteForm({ site, onClose, onSubmit }) {
                         </button>
                     </div>
                 </form>
+
             </div>
         </div>
     );

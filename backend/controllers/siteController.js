@@ -112,4 +112,126 @@ const getMySites = async (req, res) => {
     }
 };
 
-module.exports = { createSite, getMySites};
+
+
+
+const updateSite = async (req, res) => {
+    try {
+        const { id } = req.params;
+
+
+        const allowedFields = [
+            "name",
+            "address",
+            "description",
+            "sector",
+            "latitude",
+            "longitude",
+        ];
+
+        const receivedFields = Object.keys(req.body);
+
+        const invalidFields = receivedFields.filter(
+            (field) => !allowedFields.includes(field)
+        );
+
+        if (invalidFields.length > 0) {
+            return res.status(400).json({
+                success: false,
+                message: "Some fields are not allowed to be modified",
+                fields: invalidFields,
+            });
+        }
+
+        const {
+            name,
+            address,
+            description,
+            sector,
+            latitude,
+            longitude,
+        } = req.body;
+
+        if (
+            !name ||
+            !address ||
+            !sector ||
+            latitude === undefined ||
+            longitude === undefined
+        ) {
+            return res.status(400).json({
+                success: false,
+                message: "Please provide all required fields",
+            });
+        }
+
+        const lat = Number(latitude);
+        const lng = Number(longitude);
+
+        if (
+            !Number.isFinite(lat) ||
+            !Number.isFinite(lng) ||
+            lat < -90 ||
+            lat > 90 ||
+            lng < -180 ||
+            lng > 180
+        ) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid geographic coordinates",
+            });
+        }
+
+        const existingSector = await Sector.findOne({
+            _id: sector,
+            isActive: true,
+        });
+
+        if (!existingSector) {
+            return res.status(404).json({
+                success: false,
+                message: "Sector not found or inactive",
+            });
+        }
+
+        const site = await Site.findOne({
+            _id: id,
+            client: req.user.id,
+        });
+
+        if (!site) {
+            return res.status(404).json({
+                success: false,
+                message: "Site not found",
+            });
+        }
+
+        site.name = name;
+        site.address = address;
+        site.description = description;
+        site.sector = sector;
+        site.location = {
+            type: "Point",
+            coordinates: [lng, lat],
+        };
+
+        await site.save();
+
+        return res.status(200).json({
+            success: true,
+            message: "Site updated successfully",
+            data: site,
+        });
+
+    } catch (error) {
+        console.error("Update site error:", error.message);
+
+        return res.status(500).json({
+            success: false,
+            message: "Error updating site",
+        });
+    }
+};
+
+
+module.exports = { createSite, getMySites, updateSite, };

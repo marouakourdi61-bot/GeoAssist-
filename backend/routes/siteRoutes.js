@@ -4,6 +4,7 @@ const router = express.Router();
 const {
     createSite,
     getMySites,
+    updateSite,
 } = require("../controllers/siteController");
 
 const authMiddleware = require("../middlewares/authMiddleware");
@@ -22,6 +23,14 @@ router.post(
     authMiddleware,
     roleMiddleware("client"),
     createSite
+);
+
+
+router.put(
+    "/:id",
+    authMiddleware,
+    roleMiddleware("client"),
+    updateSite
 );
 
 module.exports = router;

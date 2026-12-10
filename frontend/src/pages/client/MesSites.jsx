@@ -5,7 +5,7 @@ import ClientSidebar from "../../components/client/ClientSidebar";
 import ClientHeader from "../../components/client/ClientHeader";
 import SiteCard from "../../components/client/SiteCard";
 import SiteForm from "../../components/client/SiteForm";
-import { getMySites, createSite, } from "../../services/siteService";
+import { getMySites, createSite, updateSite, } from "../../services/siteService";
 
 import "./MesSites.css";
 
@@ -15,6 +15,8 @@ function MesSites() {
     const [error, setError] = useState("");
     const [showForm, setShowForm] = useState(false);
     const [selectedSite, setSelectedSite] = useState(null);
+    const [formError, setFormError] = useState("");
+    const [saving, setSaving] = useState(false);
 
     useEffect(() => {
         const loadSites = async () => {
@@ -44,27 +46,38 @@ function MesSites() {
     const handleCloseForm = () => {
         setShowForm(false);
         setSelectedSite(null);
+        setFormError("");
     };
+
 
     const handleSubmit = async (formData) => {
         try {
-            setError("");
+            setFormError("");
+            setSaving(true);
 
-            await createSite({
+            const siteData = {
                 ...formData,
                 latitude: Number(formData.latitude),
                 longitude: Number(formData.longitude),
-            });
+            };
+
+            if (selectedSite) {
+                await updateSite(selectedSite._id, siteData);
+            } else {
+                await createSite(siteData);
+            }
 
             const updatedSites = await getMySites();
             setSites(updatedSites);
-
             handleCloseForm();
 
         } catch (error) {
-            setError(error.message);
+            setFormError(error.message);
+        } finally {
+            setSaving(false);
         }
     };
+
     return (
         <div className="mes-sites-page">
             <ClientSidebar />
@@ -134,6 +147,7 @@ function MesSites() {
             {showForm && (
                 <SiteForm
                     site={selectedSite}
+                    error={formError}
                     onClose={handleCloseForm}
                     onSubmit={handleSubmit}
                 />
