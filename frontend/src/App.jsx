@@ -4,6 +4,8 @@ import ProtectedRoute from "./components/common/ProtectedRoute";
 import { useAuth } from "./context/AuthContext";
 
 import ClientDashboard from "./pages/client/ClientDashboard";
+import MesSites from "./pages/client/MesSites";
+
 import TechnicianDashboard from "./pages/technician/TechnicianDashboard";
 
 function App() {
@@ -34,13 +36,19 @@ function App() {
         }
       />
 
-      
+
 
       <Route element={<ProtectedRoute allowedRole="client" />}>
         <Route
           path="/client/dashboard"
           element={<ClientDashboard />}
         />
+
+        <Route
+          path="/client/sites"
+          element={<MesSites />}
+        />
+
       </Route>
 
 

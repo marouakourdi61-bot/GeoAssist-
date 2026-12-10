@@ -15,9 +15,7 @@ function ClientHeader() {
     return (
         <header className="client-header">
             <div className="client-profile">
-                <div className="client-avatar">
-                    {initials}
-                </div>
+                
 
                 <div className="client-profile-info">
                     <span>{userName}</span>
