@@ -15,3 +15,32 @@ export const createIntervention = async (interventionData) => {
         );
     }
 };
+
+
+export const getMyInterventions = async (filters = {}) => {
+    try {
+        const response = await api.get("/api/interventions/me", {
+            params: filters,
+        });
+
+        return response.data.data;
+    } catch (error) {
+        throw new Error(
+            error.response?.data?.message ||
+            "Failed to retrieve interventions"
+        );
+    }
+};
+
+export const getInterventionById = async (id) => {
+    try {
+        const response = await api.get(`/api/interventions/${id}`);
+
+        return response.data.data;
+    } catch (error) {
+        throw new Error(
+            error.response?.data?.message ||
+            "Failed to retrieve intervention details"
+        );
+    }
+};

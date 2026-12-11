@@ -1,0 +1,92 @@
+.detail-intervention-page {
+    display: flex;
+    min-height: 100vh;
+    background-color: #f7f8fc;
+}
+
+.detail-intervention-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.detail-intervention-content {
+    max-width: 1152px;
+    margin: 0 auto;
+    padding: 32px;
+}
+
+.detail-intervention-content h1 {
+    margin-bottom: 25px;
+    color: #171923;
+    font-size: 28px;
+}
+
+.detail-intervention-card {
+    padding: 28px;
+    background: white;
+    border: 1px solid #eceef3;
+    border-radius: 12px;
+}
+
+.detail-intervention-card h2 {
+    margin-top: 0;
+    margin-bottom: 24px;
+    color: #171923;
+}
+
+.detail-intervention-card p {
+    margin-bottom: 18px;
+    color: #555b68;
+    font-size: 14px;
+}
+
+.detail-error {
+    color: #dc2626;
+}
+
+
+.back-interventions-button {
+    margin-bottom: 22px;
+    padding: 10px 16px;
+    border: 1px solid #dce3ef;
+
+    background: white;
+    color: #004bc3;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.back-interventions-button:hover {
+    border: solid 1px blue;
+    background: #6183bbd6;
+    color: rgb(34, 7, 186);
+}
+.detail-intervention-card .status-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.detail-intervention-card .status-pending {
+    background: #fff4df;
+    color: #b7791f;
+}
+
+.detail-intervention-card .status-assigned {
+    background: #eaf1ff;
+    color: #004bc3;
+}
+
+.detail-intervention-card .status-in_progress {
+    background: #e5f3ff;
+    color: #0875b5;
+}
+
+.detail-intervention-card .status-completed {
+    background: #e5f8ed;
+    color: #16834a;
+}
