@@ -32,4 +32,44 @@ const createIntervention = async (interventionData, clientId) => {
     return intervention;
 };
 
-module.exports = { createIntervention };
+
+
+const getMyInterventions = async (clientId, filters = {}) => {
+    const query = {
+        client: clientId,
+    };
+
+    if (filters.status) {
+        query.status = filters.status;
+    }
+
+    if (filters.sector) {
+        query.sector = filters.sector;
+    }
+
+    const interventions = await Intervention.find(query)
+        .populate("site", "name address")
+        .populate("sector", "name city")
+        .sort({ createdAt: -1 });
+
+    return interventions;
+};
+
+
+const getInterventionById = async (interventionId, clientId) => {
+    const intervention = await Intervention.findOne({
+        _id: interventionId,
+        client: clientId,
+    })
+        .populate("site", "name address")
+        .populate("sector", "name city");
+
+    if (!intervention) {
+        throw new Error("Intervention not found");
+    }
+
+    return intervention;
+};
+
+
+module.exports = { createIntervention, getMyInterventions, getInterventionById, };

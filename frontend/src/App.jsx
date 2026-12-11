@@ -8,6 +8,8 @@ import MesSites from "./pages/client/MesSites";
 
 import TechnicianDashboard from "./pages/technician/TechnicianDashboard";
 import SignalerPanne from "./pages/client/SignalerPanne";
+import MesInterventions from "./pages/client/MesInterventions";
+import DetailIntervention from "./pages/client/DetailIntervention";
 
 function App() {
   const { user, isAuthenticated } = useAuth();
@@ -53,6 +55,16 @@ function App() {
         <Route
           path="/client/report"
           element={<SignalerPanne />}
+        />
+
+        <Route
+          path="/client/interventions"
+          element={<MesInterventions />}
+        />
+
+        <Route
+          path="/client/interventions/:id"
+          element={<DetailIntervention />}
         />
 
       </Route>
