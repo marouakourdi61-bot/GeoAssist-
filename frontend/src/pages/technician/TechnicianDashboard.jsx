@@ -1,14 +1,21 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+
 import TechnicianSidebar from "../../components/technician/TechnicianSidebar";
 import TechnicianHeader from "../../components/technician/TechnicianHeader";
 import { useAuth } from "../../context/AuthContext";
-import "./TechnicianDashboard.css";
+
+import {
+    getTechnicianMissions,
+} from "../../services/interventionService";
 
 import {
     updateTechnicianLocation,
     updateTechnicianAvailability,
 } from "../../services/technicianService";
+
+import "./TechnicianDashboard.css";
 
 function TechnicianDashboard() {
     const { user } = useAuth();
@@ -19,6 +26,10 @@ function TechnicianDashboard() {
         user?.isAvailable ?? false
     );
 
+    const [missions, setMissions] = useState([]);
+    const [missionsLoading, setMissionsLoading] = useState(true);
+    const [missionsError, setMissionsError] = useState("");
+
     const [locationLoading, setLocationLoading] = useState(false);
     const [locationError, setLocationError] = useState("");
     const [locationSuccess, setLocationSuccess] = useState("");
@@ -26,20 +37,46 @@ function TechnicianDashboard() {
     const [availabilityLoading, setAvailabilityLoading] = useState(false);
     const [availabilityError, setAvailabilityError] = useState("");
 
+    // Récupérer les missions du technicien
+    const fetchMissions = async () => {
+        try {
+            setMissionsError("");
+
+            const data = await getTechnicianMissions();
+
+            setMissions(data);
+        } catch (error) {
+            setMissionsError(error.message);
+        } finally {
+            setMissionsLoading(false);
+        }
+    };
+
+    useEffect(() => {
+        fetchMissions();
+    }, []);
+
+    // Statistiques dynamiques
     const stats = [
         {
-            label: "Missions disponibles",
-            value: 0,
-            description: "À proximité de votre position",
+            label: "Missions affectées",
+            value: missions.filter(
+                (mission) => mission.status === "assigned"
+            ).length,
+            description: "Missions qui vous sont attribuées",
         },
         {
             label: "Missions en cours",
-            value: 0,
+            value: missions.filter(
+                (mission) => mission.status === "in_progress"
+            ).length,
             description: "Missions à réaliser",
         },
         {
             label: "Missions terminées",
-            value: 0,
+            value: missions.filter(
+                (mission) => mission.status === "completed"
+            ).length,
             description: "Missions accomplies",
         },
     ];
@@ -71,7 +108,7 @@ function TechnicianDashboard() {
                     );
                 } catch (error) {
                     setLocationError(
-                        error.response?.data?.message ||
+                        error.message ||
                         "Erreur lors du partage de votre position."
                     );
                 } finally {
@@ -94,7 +131,7 @@ function TechnicianDashboard() {
         );
     };
 
-    // Modifier la disponibilité via API
+    // Modifier la disponibilité
     const handleToggleAvailability = async () => {
         const newAvailability = !isAvailable;
 
@@ -107,7 +144,7 @@ function TechnicianDashboard() {
             setIsAvailable(newAvailability);
         } catch (error) {
             setAvailabilityError(
-                error.response?.data?.message ||
+                error.message ||
                 "Erreur lors de la mise à jour de votre disponibilité."
             );
         } finally {
@@ -128,7 +165,6 @@ function TechnicianDashboard() {
                     <section className="technician-welcome">
                         <div className="technician-welcome-text">
 
-                            {/* Share location button */}
                             <button
                                 type="button"
                                 className="share-location-button"
@@ -160,7 +196,7 @@ function TechnicianDashboard() {
                             </p>
                         </div>
 
-                        {/* Availability button */}
+                        {/* Availability */}
                         <div className="availability-container">
                             <button
                                 type="button"
@@ -222,9 +258,12 @@ function TechnicianDashboard() {
                                 </p>
                             </div>
 
-                            <span className="missions">
+                            <Link
+                                to="/technician/missions"
+                                className="missions"
+                            >
                                 Toutes mes missions
-                            </span>
+                            </Link>
                         </div>
 
                         <div className="missions-table-wrapper">
@@ -240,20 +279,83 @@ function TechnicianDashboard() {
                                 </thead>
 
                                 <tbody>
-                                    <tr>
-                                        <td colSpan="5">
-                                            <div className="empty-missions">
-                                                <h3>
-                                                    Aucune mission pour le moment
-                                                </h3>
+                                    {missionsLoading && (
+                                        <tr>
+                                            <td colSpan="5">
+                                                Chargement des missions...
+                                            </td>
+                                        </tr>
+                                    )}
 
-                                                <p>
-                                                    Vos missions apparaîtront ici
-                                                    lorsqu'elles vous seront attribuées.
+                                    {missionsError && (
+                                        <tr>
+                                            <td colSpan="5">
+                                                <p className="location-message error">
+                                                    {missionsError}
                                                 </p>
-                                            </div>
-                                        </td>
-                                    </tr>
+                                            </td>
+                                        </tr>
+                                    )}
+
+                                    {!missionsLoading &&
+                                        !missionsError &&
+                                        missions.length === 0 && (
+                                            <tr>
+                                                <td colSpan="5">
+                                                    <div className="empty-missions">
+                                                        <h3>
+                                                            Aucune mission pour le moment
+                                                        </h3>
+
+                                                        <p>
+                                                            Vos missions apparaîtront
+                                                            ici lorsqu'elles vous
+                                                            seront attribuées.
+                                                        </p>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        )}
+
+                                    {!missionsLoading &&
+                                        !missionsError &&
+                                        missions.map((mission) => (
+                                            <tr key={mission._id}>
+                                                <td>{mission.title}</td>
+
+                                                <td>
+                                                    {mission.site?.name ||
+                                                        "Non spécifié"}
+                                                </td>
+
+                                                <td>
+                                                    {new Date(
+                                                        mission.createdAt
+                                                    ).toLocaleDateString("fr-FR")}
+                                                </td>
+
+                                                <td>
+                                                    <span
+                                                        className={`mission-status ${mission.status}`}
+                                                    >
+                                                        {mission.status === "assigned"
+                                                            ? "Affectée"
+                                                            : mission.status === "in_progress"
+                                                                ? "En cours"
+                                                                : "Terminée"}
+                                                    </span>
+                                                </td>
+
+                                                <td>
+                                                    <Link
+                                                        to="/technician/missions"
+                                                        className="mission-action"
+                                                    >
+                                                        Voir
+                                                    </Link>
+                                                </td>
+                                            </tr>
+                                        ))}
                                 </tbody>
                             </table>
                         </div>

@@ -1,7 +1,7 @@
 import api from "./api";
 
 export const updateTechnicianLocation = async (latitude, longitude) => {
-    const response = await api.put("/technicians/location", {
+    const response = await api.put("/api/technicians/location", {
         latitude,
         longitude,
     });
@@ -10,7 +10,7 @@ export const updateTechnicianLocation = async (latitude, longitude) => {
 };
 
 export const updateTechnicianAvailability = async (isAvailable) => {
-    const response = await api.put("/technicians/availability", {
+    const response = await api.put("/api/technicians/availability", {
         isAvailable,
     });
 

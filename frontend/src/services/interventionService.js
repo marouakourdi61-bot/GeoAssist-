@@ -44,3 +44,19 @@ export const getInterventionById = async (id) => {
         );
     }
 };
+
+
+export const getTechnicianMissions = async () => {
+    try {
+        const response = await api.get(
+            "/api/interventions/technician/me"
+        );
+
+        return response.data.data;
+    } catch (error) {
+        throw new Error(
+            error.response?.data?.message ||
+            "Failed to retrieve technician missions"
+        );
+    }
+};

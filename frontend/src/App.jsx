@@ -10,6 +10,7 @@ import TechnicianDashboard from "./pages/technician/TechnicianDashboard";
 import SignalerPanne from "./pages/client/SignalerPanne";
 import MesInterventions from "./pages/client/MesInterventions";
 import DetailIntervention from "./pages/client/DetailIntervention";
+import MesMissions from "./pages/technician/MesMissions";
 
 function App() {
   const { user, isAuthenticated } = useAuth();
@@ -76,6 +77,11 @@ function App() {
         <Route
           path="/technician/dashboard"
           element={<TechnicianDashboard />}
+        />
+
+        <Route
+          path="/technician/missions"
+          element={<MesMissions />}
         />
       </Route>
 
