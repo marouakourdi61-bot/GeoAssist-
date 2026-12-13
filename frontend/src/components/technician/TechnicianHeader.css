@@ -1,0 +1,47 @@
+
+.technician-header {
+    width: 100%;
+    min-height: 80px;
+    background-color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0 35px;
+    box-sizing: border-box;
+    border-bottom: 1px solid #EEEEEE;
+}
+
+.technician-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.technician-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background-color: #004BC3;
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+}
+
+.technician-profile-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.technician-profile-info span {
+    font-size: 14px;
+    font-weight: 600;
+    color: #18181B;
+}
+
+.technician-profile-info small {
+    font-size: 12px;
+    color: #71717A;
+}

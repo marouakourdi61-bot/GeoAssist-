@@ -1,0 +1,351 @@
+
+.technician-dashboard {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+    background-color: #FAF8FF;
+}
+
+.technician-workspace {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.technician-main {
+    flex: 1;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 35px;
+}
+
+/* Welcome section */
+
+.technician-welcome {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+.technician-welcome-text {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.technician-date {
+    color: #004BC3;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+}
+
+.technician-welcome h1 {
+    margin: 0;
+    color: #191B23;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.technician-welcome p {
+    margin: 0;
+    color: #737686;
+    font-size: 14px;
+}
+
+/* Availability toggle */
+
+.availability-toggle {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 11px 16px;
+    border: 1px solid #C3C6D7;
+    border-radius: 8px;
+    background-color: #FFFFFF;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.availability-toggle:hover {
+    border-color: #737686;
+}
+
+.availability-label {
+    color: #424655;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.availability-switch {
+    display: flex;
+    align-items: center;
+    width: 42px;
+    height: 24px;
+    padding: 3px;
+    border-radius: 20px;
+    background-color: #A1A1AA;
+    transition: 0.2s ease;
+}
+
+.availability-switch-circle {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background-color: #FFFFFF;
+    transition: 0.2s ease;
+}
+
+.availability-toggle.available .availability-switch {
+    background-color: #059669;
+}
+
+.availability-toggle.available .availability-switch-circle {
+    transform: translateX(18px);
+}
+
+.availability-toggle.available .availability-label {
+    color: #059669;
+}
+
+.availability-toggle:focus-visible {
+    outline: 2px solid #004BC3;
+    outline-offset: 3px;
+}
+
+/* Statistics cards */
+
+.technician-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-bottom: 32px;
+}
+
+.technician-stat-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 155px;
+    padding: 22px;
+    border: 1px solid #E1E2ED;
+    border-radius: 12px;
+    background-color: #FFFFFF;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.technician-stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 18px rgba(25, 27, 35, 0.06);
+}
+
+.stat-card-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background-color: #F2F3FF;
+    font-size: 17px;
+}
+
+.stat-label {
+    color: #737686;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.technician-stat-card h2 {
+    margin: 0;
+    color: #191B23;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.technician-stat-card p {
+    margin: 0;
+    color: #737686;
+    font-size: 12px;
+}
+
+/* Recent missions */
+
+.technician-recent-missions {
+    overflow: hidden;
+    border: 1px solid #E1E2ED;
+    border-radius: 12px;
+    background-color: #FFFFFF;
+}
+
+.recent-missions-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 22px;
+    border-bottom: 1px solid #E1E2ED;
+}
+
+.recent-missions-header h2 {
+    margin: 0 0 6px;
+    color: #191B23;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.recent-missions-header p {
+    margin: 0;
+    color: #737686;
+    font-size: 13px;
+}
+
+.missions-count {
+    padding: 6px 12px;
+    border-radius: 20px;
+    background-color: #F2F3FF;
+    color: #485C96;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.missions-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.missions-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.missions-table thead {
+    background-color: #F7F7FC;
+}
+
+.missions-table th {
+    padding: 15px 20px;
+    color: #737686;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.missions-table td {
+    padding: 0;
+    border-top: 1px solid #E1E2ED;
+}
+
+.empty-missions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 45px 20px;
+    text-align: center;
+}
+
+.empty-missions-icon {
+    margin-bottom: 12px;
+    font-size: 30px;
+}
+
+.empty-missions h3 {
+    margin: 0 0 8px;
+    color: #424655;
+    font-size: 15px;
+}
+
+.empty-missions p {
+    max-width: 350px;
+    margin: 0;
+    color: #737686;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.share-location-button {
+    padding: 12px 20px;
+    background-color: #253B5E;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.share-location-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.location-message {
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+.location-message.success {
+    color: #198754;
+}
+
+.location-message.error {
+    color: #dc3545;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+    .technician-main {
+        padding: 25px;
+    }
+
+    .technician-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .technician-main {
+        padding: 20px 15px;
+    }
+
+    .technician-welcome {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .technician-welcome h1 {
+        font-size: 23px;
+    }
+
+    .technician-stats {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .technician-stat-card {
+        min-height: 130px;
+    }
+
+    .recent-missions-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .missions-table {
+        min-width: 650px;
+    }
+}
+
+
