@@ -1,0 +1,88 @@
+.technician-sidebar {
+    width: 260px;
+    min-height: 100vh;
+    background-color: #11131B;
+    color: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 28px 20px;
+    box-sizing: border-box;
+}
+
+.technician-sidebar-brand {
+    margin-bottom: 45px;
+}
+
+.technician-sidebar-brand h2 {
+    font-size: 25px;
+    margin: 0 0 6px;
+}
+
+.technician-sidebar-brand p {
+    color: #A1A1AA;
+    font-size: 13px;
+    margin: 0;
+}
+
+.technician-sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.technician-sidebar-label {
+    color: #A1A1AA;
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.technician-nav-link {
+    color: #D4D4D8;
+    text-decoration: none;
+    padding: 13px 15px;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.technician-nav-link:hover {
+    background-color: #252936;
+    color: #FFFFFF;
+}
+
+.technician-nav-link.active {
+    background-color: #004BC3;
+    color: #FFFFFF;
+}
+
+.technician-sidebar-footer {
+    margin-top: 30px;
+}
+
+
+.technician-sidebar-footer {
+    padding-top: 24px;
+    border-top: 1px solid rgba(141, 144, 161, 0.4);
+}
+
+.technician-sidebar-footer button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    padding: 8px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: #c3c6d7;
+    text-align: left;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.technician-sidebar-footer button:hover {
+    color: #ffffff;
+    background: #191b23;
+}

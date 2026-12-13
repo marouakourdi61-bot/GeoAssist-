@@ -27,11 +27,29 @@ const userSchema = new mongoose.Schema(
             enum: ["client", "technician"],
             default: "client",
         },
+        location: {
+            type: {
+                type: String,
+                enum: ["Point"],
+                default: "Point",
+            },
+            coordinates: {
+                type: [Number],
+                default: undefined,
+            },
+        },
+
+        isAvailable: {
+            type: Boolean,
+            default: false,
+        },
     },
     {
         timestamps: true,
     }
 );
+
+userSchema.index({ location: "2dsphere" });
 
 const User = mongoose.model("User", userSchema);
 
