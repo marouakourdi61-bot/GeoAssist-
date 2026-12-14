@@ -1,0 +1,120 @@
+.missions-main {
+    flex: 1;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    background-color: #FAF8FF;
+    min-height: 100vh;
+    max-width: 1152px;
+    width: 100%;
+}
+
+.missions-header h1 {
+    font-family: "Wix Madefor Display", sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: #191B23;
+}
+
+.missions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.mission-card {
+    background-color: #FFFFFF;
+    border: 1px solid #C3C6D7;
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    transition: box-shadow 0.2s ease;
+}
+
+.mission-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.mission-info {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.mission-info h2 {
+    font-family: "Wix Madefor Display", sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #191B23;
+}
+
+.mission-info p {
+    font-size: 14px;
+    color: #737686;
+}
+
+.mission-status {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.mission-status.assigned {
+    background-color: #EDEDF9;
+    color: #004BC3;
+}
+
+.mission-status.in_progress {
+    background-color: #D1FAE5;
+    color: #047857;
+}
+
+.missions-empty {
+    background-color: #FFFFFF;
+    border: 1px solid #C3C6D7;
+    border-radius: 12px;
+    padding: 40px 24px;
+    text-align: center;
+}
+
+.missions-empty h2 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #191B23;
+    margin-bottom: 8px;
+}
+
+.missions-empty p {
+    font-size: 14px;
+    color: #737686;
+}
+
+.missions-error {
+    color: #BA1A1A;
+    background-color: #FFDAD6;
+    padding: 12px 16px;
+    border-radius: 8px;
+}
+
+@media (max-width: 768px) {
+    .missions-main {
+        padding: 20px 16px;
+    }
+
+    .mission-card {
+        align-items: flex-start;
+        padding: 18px;
+    }
+
+    .missions-header h1 {
+        font-size: 24px;
+    }
+}

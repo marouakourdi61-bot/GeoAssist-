@@ -47,6 +47,33 @@ const interventionSchema = new mongoose.Schema(
             enum: ["pending", "assigned", "in_progress", "completed"],
             default: "pending",
         },
+
+        completedAt: {
+            type: Date,
+            default: null,
+        },
+
+
+        history: [
+            {
+                status: {
+                    type: String,
+                    enum: ["pending", "assigned", "in_progress", "completed"],
+                    required: true,
+                },
+                actor: {
+                    type: mongoose.Schema.Types.ObjectId,
+                    ref: "User",
+                    required: true,
+                },
+                date: {
+                    type: Date,
+                    default: Date.now,
+                },
+            },
+        ],
+
+
         location: {
             type: {
                 type: String,
